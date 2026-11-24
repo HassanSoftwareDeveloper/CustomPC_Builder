@@ -4,7 +4,7 @@ import Icon from "../ui/Icon";
 function AuthLayout({ title, subtitle, children, footer }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <aside className="hidden min-h-screen flex-col justify-between bg-[#f0ece5] px-10 py-9 text-ink lg:flex xl:px-16">
+      <aside className="hidden min-h-screen flex-col justify-between bg-bg px-10 py-9 text-ink lg:flex xl:px-16">
         <Link to="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white"><Icon name="cpu" className="h-5 w-5" /></span>apnapc<span className="text-primary">.</span></Link>
         <div className="w-full max-w-2xl self-center py-8">
           <img src="/images/hero.jpg" alt="A real desktop PC photographed for Apna PC" className="aspect-[1.55] w-full rounded-xl border border-white/70 object-cover object-center shadow-sm" />

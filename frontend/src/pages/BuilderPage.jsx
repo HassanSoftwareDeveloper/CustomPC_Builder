@@ -95,7 +95,7 @@ function BuilderPage() {
         </div>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-primary/10">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-primary to-[#63b6a6] transition-all duration-500"
+            className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
             style={{ width: `${(chosenCount / BUILDER_SLOTS.length) * 100}%` }}
           />
         </div>

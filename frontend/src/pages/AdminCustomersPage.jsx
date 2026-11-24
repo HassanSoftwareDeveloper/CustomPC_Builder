@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import Icon from "../components/ui/Icon";
-import { getCustomers } from "../services/authService";
+import { deleteCustomer, getCustomers } from "../services/authService";
+import { socket } from "../services/socket";
 
 function AdminCustomersPage() {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -22,6 +24,14 @@ function AdminCustomersPage() {
     };
   }, []);
 
+  useEffect(() => {
+    const onCustomerDeleted = ({ customerId }) => {
+      setRows((previous) => previous.filter((row) => row.id !== customerId));
+    };
+    socket.on("chat:conversation-deleted", onCustomerDeleted);
+    return () => socket.off("chat:conversation-deleted", onCustomerDeleted);
+  }, []);
+
   const visibleRows = useMemo(
     () =>
       rows.filter((row) =>
@@ -35,6 +45,25 @@ function AdminCustomersPage() {
     (total, row) => total + Number(row.totalSpent || 0),
     0,
   );
+
+  const handleDelete = async (customer) => {
+    const confirmed = window.confirm(
+      `Delete ${customer.name}? Their account and contact conversation/messages will be permanently removed. Order history will be kept.`,
+    );
+    if (!confirmed) return;
+
+    setDeletingId(customer.id);
+    setMessage("");
+    try {
+      await deleteCustomer(customer.id);
+      setRows((previous) => previous.filter((row) => row.id !== customer.id));
+      setMessage(`${customer.name} and their contact conversation were deleted.`);
+    } catch (err) {
+      setMessage(err.message || "Could not delete this customer.");
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   return (
     <div className="mx-auto max-w-[90rem] px-4 py-7 sm:px-8 sm:py-10">
@@ -132,6 +161,7 @@ function AdminCustomersPage() {
                   <th className="px-5 py-3.5 text-right font-bold">
                     Total spent
                   </th>
+                  <th className="px-5 py-3.5 text-right font-bold">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -154,6 +184,18 @@ function AdminCustomersPage() {
                     </td>
                     <td className="px-5 py-4 text-right font-bold text-ink">
                       Rs {Number(row.totalSpent || 0).toLocaleString()}
+                    </td>
+                    <td className="px-5 py-4 text-right">
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(row)}
+                        disabled={deletingId === row.id}
+                        aria-label={`Delete ${row.name}`}
+                        className="inline-flex h-9 items-center gap-2 rounded-full border border-danger/20 px-3 text-xs font-bold text-danger transition hover:bg-danger/5 disabled:cursor-wait disabled:opacity-50"
+                      >
+                        <Icon name="trash" className="h-4 w-4" />
+                        {deletingId === row.id ? "Deleting..." : "Delete"}
+                      </button>
                     </td>
                   </tr>
                 ))}

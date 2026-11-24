@@ -1,4 +1,4 @@
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import AuthLayout from "../components/layout/AuthLayout";
 import LoginForm from "../features/auth/LoginForm";
 import { ROLES } from "../constants/roles";
@@ -6,9 +6,18 @@ import { useAuth } from "../hooks/useAuth";
 
 function LoginPage() {
   const { user } = useAuth();
+  const location = useLocation();
 
   if (user) {
-    return <Navigate to={user.role === ROLES.ADMIN ? "/admin" : "/"} replace />;
+    return (
+      <Navigate
+        to={
+          location.state?.from?.pathname ||
+          (user.role === ROLES.ADMIN ? "/admin" : "/")
+        }
+        replace
+      />
+    );
   }
 
   return (

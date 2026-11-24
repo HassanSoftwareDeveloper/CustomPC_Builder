@@ -344,7 +344,7 @@ function AdminDashboardPage() {
                 type="monotone"
                 dataKey="sales"
                 name="Sales"
-                stroke="#b94a2b"
+                stroke="#4b6e48"
                 strokeWidth={3}
                 dot={false}
                 activeDot={{ r: 5 }}
@@ -354,7 +354,7 @@ function AdminDashboardPage() {
                 type="monotone"
                 dataKey="orders"
                 name="Orders"
-                stroke="#2f7f79"
+                stroke="#898989"
                 strokeWidth={3}
                 dot={false}
                 activeDot={{ r: 5 }}
@@ -390,7 +390,7 @@ function AdminDashboardPage() {
                 tick={{ fontSize: 12 }}
               />
               <Tooltip formatter={(value) => [value, "Units sold"]} />
-              <Bar dataKey="unitsSold" fill="#2f7f79" radius={[0, 6, 6, 0]} />
+              <Bar dataKey="unitsSold" fill="#4b6e48" radius={[0, 6, 6, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -421,7 +421,7 @@ function AdminDashboardPage() {
                 tick={{ fontSize: 12 }}
               />
               <Tooltip formatter={(value) => [formatMoney(value), "Revenue"]} />
-              <Bar dataKey="revenue" fill="#c9922e" radius={[0, 6, 6, 0]} />
+              <Bar dataKey="revenue" fill="#b2ac88" radius={[0, 6, 6, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -576,9 +576,9 @@ function AdminDashboardPage() {
                         <span
                           className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${
                             order.status === "Pending"
-                              ? "bg-accent/20 text-[#80500d]"
+                              ? "bg-accent/30 text-ink"
                               : order.status === "Delivered"
-                                ? "bg-emerald-50 text-emerald-700"
+                                ? "bg-primary/10 text-primary"
                                 : "bg-primary/8 text-primary"
                           }`}
                         >
@@ -596,7 +596,7 @@ function AdminDashboardPage() {
           )}
         </section>
 
-        <aside className="rounded-3xl bg-[#332a25] p-5 text-white shadow-lg shadow-ink/10 sm:p-6">
+        <aside className="rounded-3xl bg-ink p-5 text-white shadow-lg shadow-ink/10 sm:p-6">
           <h2 className="text-xl font-black">Quick actions</h2>
           <p className="mt-1 text-sm leading-relaxed text-white/65">
             Jump straight into the tasks you do most.

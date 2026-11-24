@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 import { ROLES } from "../../constants/roles";
@@ -9,6 +9,7 @@ import { validateLogin } from "../../utils/validators";
 function LoginForm() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,7 +28,11 @@ function LoginForm() {
     setSubmitError("");
     try {
       const loggedInUser = await login({ email, password });
-      navigate(loggedInUser.role === ROLES.ADMIN ? "/admin" : "/");
+      navigate(
+        location.state?.from?.pathname ||
+          (loggedInUser.role === ROLES.ADMIN ? "/admin" : "/"),
+        { replace: true },
+      );
     } catch (error) {
       setSubmitError(error.message);
     } finally {

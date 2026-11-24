@@ -16,6 +16,7 @@ import analyticsRoutes from "./routes/analyticsRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import http from "node:http";
 import { initSocket } from "./socket/index.js";
+import chatRoutes from "./routes/chatRoutes.js";
 dotenv.config({ path: path.join(__dirname, ".env") });
 
 const app = express();
@@ -42,7 +43,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/builds", buildRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/notifications", notificationRoutes);
-
+app.use("/api/chat", chatRoutes);
 app.use("/api", (req, res) => {
   res.status(404).json({ message: "API route not found." });
 });

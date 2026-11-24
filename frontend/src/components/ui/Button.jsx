@@ -1,7 +1,7 @@
 const VARIANT_CLASSES = {
   primary: "border-transparent bg-primary text-white shadow-lg shadow-primary/15 hover:-translate-y-0.5 hover:bg-primary-strong hover:shadow-xl",
   ghost: "border-border/80 bg-white/75 text-ink hover:border-primary/25 hover:bg-primary/5 hover:text-primary",
-  accent: "border-transparent bg-accent text-ink shadow-lg shadow-accent/20 hover:-translate-y-0.5 hover:bg-[#f6b27f]",
+  accent: "border-transparent bg-accent text-on-accent shadow-lg shadow-accent/20 hover:-translate-y-0.5 hover:bg-[#a49e7b]",
 };
 
 function Button({ children, variant = "primary", className = "", type = "button", ...rest }) {

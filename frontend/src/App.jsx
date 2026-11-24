@@ -20,7 +20,9 @@ import { ROLES } from "./constants/roles";
 import NotFoundPage from "./pages/NotFoundPage";
 import TrackOrderPage from "./pages/TrackOrderPage";
 import { NotificationProvider } from "./context/NotificationContext";
-
+import SupportPage from "./pages/SupportPage";
+import AdminMessagesPage from "./pages/AdminMessagesPage";
+import ChatLauncher from "./features/chat/ChatLauncher";
 function App() {
   return (
     <NotificationProvider>
@@ -41,6 +43,8 @@ function App() {
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/account" element={<AccountPage />} />
             <Route path="/track-order/:id" element={<TrackOrderPage />} />
+            <Route path="/contact" element={<SupportPage />} />
+            <Route path="/support" element={<SupportPage />} />
           </Route>
         </Route>
 
@@ -48,6 +52,7 @@ function App() {
           <Route element={<AdminLayout />}>
             <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="/admin/orders" element={<AdminOrdersPage />} />
+            <Route path="/admin/messages" element={<AdminMessagesPage />} />
             <Route path="/admin/products" element={<AdminProductsPage />} />
             <Route path="/admin/customers" element={<AdminCustomersPage />} />
           </Route>
@@ -56,6 +61,7 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
       </Routes>
+      <ChatLauncher />
     </NotificationProvider>
   );
 }

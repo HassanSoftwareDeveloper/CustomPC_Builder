@@ -41,3 +41,7 @@ export async function signup({ name, email, password }) {
 export function getCustomers() {
   return request("/users");
 }
+
+export function deleteCustomer(id) {
+  return request(`/users/${id}`, { method: "DELETE" });
+}

@@ -59,6 +59,9 @@ function Header() {
               {link.label}
             </NavLink>
           ))}
+          <NavLink to="/contact" className={navClass}>
+            Contact
+          </NavLink>
           {user?.role === ROLES.ADMIN && (
             <NavLink to="/admin" className={navClass}>
               Admin
@@ -111,6 +114,15 @@ function Header() {
                   >
                     <Icon name="user" className="h-4 w-4 text-primary" />
                     My account
+                  </Link>
+                  <Link
+                    role="menuitem"
+                    to="/contact"
+                    onClick={() => setAccountOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-primary/5"
+                  >
+                    <Icon name="user" className="h-4 w-4 text-primary" />
+                    Contact
                   </Link>
                   {user.role === ROLES.ADMIN && (
                     <Link
@@ -174,6 +186,13 @@ function Header() {
                 {link.label}
               </NavLink>
             ))}
+            <NavLink
+              to="/contact"
+              onClick={() => setMobileOpen(false)}
+              className={navClass}
+            >
+              Contact
+            </NavLink>
             {user ? (
               <>
                 <Link

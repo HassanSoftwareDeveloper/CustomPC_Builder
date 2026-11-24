@@ -44,7 +44,7 @@ function Footer() {
           <div className="mt-3 flex flex-col gap-2 text-sm text-muted">
             <span>Thoughtful component picks</span>
             <span>Compatibility checks</span>
-            <span>Friendly local support</span>
+            <span>Friendly local service</span>
           </div>
         </div>
       </div>

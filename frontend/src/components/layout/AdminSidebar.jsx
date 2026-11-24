@@ -6,6 +6,7 @@ import NotificationBell from "../../features/notifications/NotificationBell";
 const ADMIN_LINKS = [
   { label: "Dashboard", to: "/admin", end: true, icon: "box" },
   { label: "Orders", to: "/admin/orders", icon: "cart" },
+  { label: "Messages", to: "/admin/messages", icon: "message" },
   { label: "Products", to: "/admin/products", icon: "cpu" },
   { label: "Customers", to: "/admin/customers", icon: "user" },
 ];
