@@ -5,7 +5,10 @@ import Message from "../models/Message.js";
 import User from "../models/User.js";
 import { protect, adminOnly } from "../middleware/auth.js";
 import { emitToAdmins, emitToUser } from "../socket/index.js";
+<<<<<<< HEAD
 import { notifyAdmins } from "../services/notificationService.js";
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
 const router = Router();
 router.use(protect);
@@ -124,12 +127,15 @@ router.post(
 
     emitToAdmins("chat:message", payload);
     emitToUser(req.user._id, "chat:message", payload);
+<<<<<<< HEAD
     notifyAdmins({
       kind: "chat_message",
       title: "New customer message",
       message: `${conversation.customer?.name || "A customer"} sent a message.`,
       link: "/admin/messages",
     }).catch((err) => console.error("Chat notification failed:", err.message));
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     res.status(201).json(payload);
   }),
 );
@@ -277,6 +283,7 @@ router.patch(
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: "Invalid conversation id." });
     }
+<<<<<<< HEAD
     const conversation = await Conversation.findOneAndUpdate(
       { _id: req.params.id },
       { $set: { unreadByAdmin: 0 } },
@@ -286,6 +293,15 @@ router.patch(
       return res.status(404).json({ message: "Conversation not found." });
     }
     emitToAdmins("chat:read", { conversationId: String(conversation._id) });
+=======
+    const result = await Conversation.updateOne(
+      { _id: req.params.id },
+      { $set: { unreadByAdmin: 0 } },
+    );
+    if (result.matchedCount === 0) {
+      return res.status(404).json({ message: "Conversation not found." });
+    }
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     res.json({ ok: true });
   }),
 );

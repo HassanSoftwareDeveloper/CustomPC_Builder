@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
@@ -5,6 +6,11 @@ import { socket } from "../../services/socket";
 import { getConversations } from "../../services/chatService";
 import Icon from "../ui/Icon";
 import BrandLogo from "../ui/BrandLogo";
+=======
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
+import Icon from "../ui/Icon";
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 import NotificationBell from "../../features/notifications/NotificationBell";
 
 const ADMIN_LINKS = [
@@ -18,6 +24,7 @@ const ADMIN_LINKS = [
 function AdminSidebar() {
   const { logout, user } = useAuth();
   const navigate = useNavigate();
+<<<<<<< HEAD
   const [unreadMessages, setUnreadMessages] = useState(0);
 
   useEffect(() => {
@@ -44,6 +51,8 @@ function AdminSidebar() {
       socket.off("chat:conversation-deleted", refreshUnread);
     };
   }, []);
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
   const handleLogout = () => {
     logout();
@@ -53,10 +62,31 @@ function AdminSidebar() {
   return (
     <aside className="border-b border-border bg-white md:sticky md:top-0 md:flex md:min-h-screen md:w-64 md:shrink-0 md:flex-col md:border-b-0 md:border-r">
       <div className="flex items-center justify-between gap-3 px-5 py-4 md:px-6 md:py-6">
+<<<<<<< HEAD
         <div className="flex flex-col items-start gap-1">
           <BrandLogo size="regular" />
           <span className="pl-1 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Store admin</span>
         </div>
+=======
+        <Link
+          to="/"
+          className="group flex items-center gap-3"
+          aria-label="Apna PC home"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/20 transition group-hover:-rotate-3 group-hover:scale-105">
+            <Icon name="cpu" className="h-5 w-5" />
+          </span>
+          <span>
+            <span className="block text-lg font-black tracking-tight text-ink">
+              apna<span className="text-primary">pc</span>
+              <span className="text-accent">.</span>
+            </span>
+            <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
+              Store admin
+            </span>
+          </span>
+        </Link>
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
         <div className="flex items-center gap-2">
           <span className="hidden rounded-full bg-primary/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-primary md:inline-flex">
             Admin
@@ -78,6 +108,7 @@ function AdminSidebar() {
             to={link.to}
             end={link.end}
             className={({ isActive }) =>
+<<<<<<< HEAD
               `flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition md:w-full md:gap-3 ${isActive ? "bg-primary/10 text-primary" : "text-muted hover:bg-bg hover:text-ink"}`
             }
           >
@@ -91,6 +122,13 @@ function AdminSidebar() {
                 {unreadMessages > 99 ? "99+" : unreadMessages}
               </span>
             )}
+=======
+              `flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition md:gap-3 ${isActive ? "bg-primary/10 text-primary" : "text-muted hover:bg-bg hover:text-ink"}`
+            }
+          >
+            <Icon name={link.icon} className="h-[18px] w-[18px]" />
+            {link.label}
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
           </NavLink>
         ))}
       </nav>

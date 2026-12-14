@@ -51,6 +51,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .content-width { width: min(100% - 2rem, 80rem); margin-inline: auto; }
 
+<<<<<<< HEAD
 .announcement-bar {
   overflow: hidden;
   border-block: 1px solid rgb(193 216 187 / 18%);
@@ -525,4 +526,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .tilt-card__surface { transform: none !important; }
   .hero-photo { animation: none !important; }
+=======
+.font-black { font-weight: 700 !important; }
+.font-extrabold { font-weight: 650 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 }

@@ -30,17 +30,24 @@ function toFormValues(product) {
   };
 }
 
+<<<<<<< HEAD
 function ProductForm({ product, onSave, onCancel, onUploadImage, saving = false, error = "" }) {
   const [values, setValues] = useState(() => toFormValues(product));
   const [errors, setErrors] = useState({});
   const [imageFile, setImageFile] = useState(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageError, setImageError] = useState("");
+=======
+function ProductForm({ product, onSave, onCancel, saving = false, error = "" }) {
+  const [values, setValues] = useState(() => toFormValues(product));
+  const [errors, setErrors] = useState({});
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
   const handleChange = (event) => {
     setValues({ ...values, [event.target.name]: event.target.value });
   };
 
+<<<<<<< HEAD
   const handleImageUpload = async () => {
     if (!imageFile) return;
     setUploadingImage(true);
@@ -56,6 +63,8 @@ function ProductForm({ product, onSave, onCancel, onUploadImage, saving = false,
     }
   };
 
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
   const handleSubmit = (event) => {
     event.preventDefault();
 
@@ -160,6 +169,7 @@ function ProductForm({ product, onSave, onCancel, onUploadImage, saving = false,
         onChange={handleChange}
         error={errors.socket}
       />
+<<<<<<< HEAD
       <div className="flex flex-col gap-2">
         <label htmlFor="image-file" className="text-sm text-muted">Upload product image (optional, max 5 MB)</label>
         <input
@@ -184,6 +194,13 @@ function ProductForm({ product, onSave, onCancel, onUploadImage, saving = false,
         name="image"
         label="Image URL (optional)"
         placeholder="https://res.cloudinary.com/..."
+=======
+      <Input
+        id="image"
+        name="image"
+        label="Product image path (optional)"
+        placeholder="/images/rtx-4060.jpg"
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
         value={values.image}
         onChange={handleChange}
       />

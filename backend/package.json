@@ -11,7 +11,10 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
+<<<<<<< HEAD
     "cloudinary": "^2.11.0",
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^16.4.5",
@@ -19,7 +22,10 @@
     "express-rate-limit": "^8.7.5",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.5.0",
+<<<<<<< HEAD
     "multer": "^2.5.0",
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     "socket.io": "^4.8.4"
   }
 }

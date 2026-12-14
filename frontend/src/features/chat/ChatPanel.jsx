@@ -17,7 +17,10 @@ function ChatPanel({
   sendMessage,
   markRead,
   heightClass = "h-[30rem]",
+<<<<<<< HEAD
   className = "",
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 }) {
   const [messages, setMessages] = useState([]);
   const [hasMore, setHasMore] = useState(false);
@@ -103,7 +106,11 @@ function ChatPanel({
   };
 
   return (
+<<<<<<< HEAD
     <div className={`flex ${heightClass} flex-col overflow-hidden rounded-2xl border border-border bg-white ${className}`}>
+=======
+    <div className={`flex ${heightClass} flex-col overflow-hidden rounded-2xl border border-border bg-white`}>
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
       <div className="flex-1 space-y-2 overflow-y-auto p-4">
         {loading && (
           <p className="text-center text-sm text-muted">Loading...</p>
@@ -155,7 +162,11 @@ function ChatPanel({
       </div>
 
       {error && (
+<<<<<<< HEAD
         <p role="alert" aria-live="polite" className="px-4 pb-1 text-xs font-bold text-red-600">{error}</p>
+=======
+        <p className="px-4 pb-1 text-xs font-bold text-red-600">{error}</p>
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
       )}
 
       <form onSubmit={submit} className="flex gap-2 border-t border-border p-3">

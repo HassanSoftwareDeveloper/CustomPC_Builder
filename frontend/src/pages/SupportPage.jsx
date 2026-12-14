@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 import { Link } from "react-router-dom";
 import Icon from "../components/ui/Icon";
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 import ChatPanel from "../features/chat/ChatPanel";
 import {
   getMyMessages,
@@ -7,6 +10,7 @@ import {
   sendMyMessage,
 } from "../services/chatService";
 
+<<<<<<< HEAD
 const SUPPORT_TOPICS = [
   { icon: "cpu", title: "Choosing components", text: "Need help picking parts for your goals and budget?" },
   { icon: "check", title: "Build compatibility", text: "Ask us about parts that need to work together." },
@@ -59,6 +63,21 @@ function SupportPage() {
           />
         </section>
       </div>
+=======
+function SupportPage() {
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <h1 className="text-2xl font-black text-ink">Contact us</h1>
+      <p className="mb-5 mt-1 text-sm text-muted">
+        Ask about products, compatibility or your order. Our team will reply here.
+      </p>
+      <ChatPanel
+        viewer="customer"
+        loadMessages={getMyMessages}
+        sendMessage={sendMyMessage}
+        markRead={markMyRead}
+      />
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     </main>
   );
 }

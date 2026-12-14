@@ -51,6 +51,7 @@ function CatalogPage() {
     handleCategoryChange("All parts");
   };
 
+<<<<<<< HEAD
   return (
     <div className="catalog-page content-width py-6 sm:py-10">
       <section className="catalog-hero mb-7 overflow-hidden rounded-[1.75rem]">
@@ -77,6 +78,34 @@ function CatalogPage() {
         </div>
       </section>
 
+=======
+  if (loading) return <p className="content-width py-12">Loading parts...</p>;
+  if (error) return <p className="content-width py-12">{error}</p>;
+
+  return (
+    <div className="content-width py-9 sm:py-12">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-primary">
+            <Icon name="box" className="h-3.5 w-3.5" />
+            Components
+          </div>
+          <h1 className="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">
+            Find your next part
+          </h1>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-muted sm:text-base">
+            Explore trusted components for a PC that works the way you do.
+          </p>
+        </div>
+        <Link
+          to="/builder"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border/80 bg-white/75 px-5 text-sm font-bold text-ink transition hover:border-primary/25 hover:bg-primary/5 hover:text-primary"
+        >
+          <Icon name="cpu" className="h-4 w-4" />
+          Open PC builder
+        </Link>
+      </div>
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
       <CatalogFilters
         search={search}
         category={category}
@@ -86,10 +115,17 @@ function CatalogPage() {
         onCategoryChange={handleCategoryChange}
         onSortChange={setSort}
       />
+<<<<<<< HEAD
       <div className="catalog-results-bar mt-6 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold text-muted">
           {loading ? "Loading the catalog…" : error ? "Catalog unavailable" : <><span className="font-black text-ink">{visibleProducts.length}</span>{" "}{visibleProducts.length === 1 ? "part" : "parts"} found</>}
           {category !== "All parts" && <span className="ml-2 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary">{category}</span>}
+=======
+      <div className="mt-6 flex items-center justify-between">
+        <p className="text-sm font-semibold text-muted">
+          <span className="font-black text-ink">{visibleProducts.length}</span>{" "}
+          {visibleProducts.length === 1 ? "part" : "parts"} found
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
         </p>
         {(search || category !== "All parts" || sort !== "featured") && (
           <button
@@ -101,6 +137,7 @@ function CatalogPage() {
           </button>
         )}
       </div>
+<<<<<<< HEAD
       {loading ? (
         <div className="product-grid mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="Loading parts" aria-busy="true">
           {[0, 1, 2, 3].map((item) => <div key={item} className="catalog-skeleton overflow-hidden rounded-2xl border border-border bg-white"><div className="aspect-[4/3] bg-bg" /><div className="space-y-3 p-4"><div className="h-4 w-2/3 rounded bg-bg" /><div className="h-3 w-full rounded bg-bg" /><div className="h-10 rounded bg-bg" /></div></div>)}
@@ -108,6 +145,9 @@ function CatalogPage() {
       ) : error ? (
         <div className="catalog-empty mt-4 rounded-2xl border border-border bg-white p-8 text-center sm:p-12"><span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-danger/10 text-danger"><Icon name="box" /></span><h2 className="mt-4 text-lg font-extrabold text-ink">We couldn’t load the parts</h2><p className="mt-1 text-sm text-muted">{error}</p></div>
       ) : visibleProducts.length === 0 ? (
+=======
+      {visibleProducts.length === 0 ? (
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
         <div className="glass-panel mt-4 rounded-2xl p-10 text-center">
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <Icon name="search" />
@@ -123,7 +163,11 @@ function CatalogPage() {
           </Button>
         </div>
       ) : (
+<<<<<<< HEAD
         <div className="catalog-product-grid product-grid mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+=======
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
           {visibleProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

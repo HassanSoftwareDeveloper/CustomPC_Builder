@@ -16,6 +16,7 @@ function LoginForm() {
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+<<<<<<< HEAD
   const [showValidation, setShowValidation] = useState(false);
   const [touched, setTouched] = useState({});
 
@@ -38,12 +39,17 @@ function LoginForm() {
 
   const visibleError = (field) =>
     showValidation || touched[field] ? errors[field] : "";
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
     const validationErrors = validateLogin({ email, password });
+<<<<<<< HEAD
     setShowValidation(true);
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
@@ -67,6 +73,7 @@ function LoginForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
+<<<<<<< HEAD
       className="auth-form auth-form--login flex max-w-sm flex-col gap-4"
     >
       <Input
@@ -84,12 +91,25 @@ function LoginForm() {
         onChange={(event) => updateField(setEmail, event.target.value, "email")}
         onBlur={() => markTouched("email")}
         error={visibleError("email")}
+=======
+      className="flex max-w-sm flex-col gap-4"
+    >
+      <Input
+        id="email"
+        type="email"
+        label="Email"
+        placeholder="you@gmail.com"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+        error={errors.email}
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
       />
 
       <Input
         id="password"
         type="password"
         label="Password"
+<<<<<<< HEAD
         placeholder="Enter your password"
         minLength={8}
         maxLength={72}
@@ -102,6 +122,15 @@ function LoginForm() {
       />
 
       {submitError && <p role="alert" className="auth-submit-error rounded-lg border border-danger/20 bg-danger/5 px-3.5 py-3 text-sm font-semibold text-danger">{submitError}</p>}
+=======
+        placeholder="Your password"
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+        error={errors.password}
+      />
+
+      {submitError && <p className="text-sm text-danger">{submitError}</p>}
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
       <Button type="submit" disabled={isSubmitting}>
         {isSubmitting ? "Signing in..." : "Sign in"}

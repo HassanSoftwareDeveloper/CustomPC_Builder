@@ -1,9 +1,13 @@
+<<<<<<< HEAD
 import { useMemo, useState } from "react";
+=======
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 import { Link } from "react-router-dom";
 import Icon from "../components/ui/Icon";
 import ProductImage from "../components/ui/ProductImage";
 import StepCard from "../components/ui/StepCard";
 import ProductCard from "../features/catalog/ProductCard";
+<<<<<<< HEAD
 import TiltCard from "../components/ui/TiltCard";
 import { BUILDER_SLOTS } from "../data/builderSlots";
 import { getCategoryImage, getProductImage } from "../utils/productImage";
@@ -89,10 +93,55 @@ function HomePage() {
                 <span><span className="block text-xs font-bold text-white">Parts that work together</span><span className="mt-0.5 block text-[10px] text-white/55">Compatibility checks built in</span></span>
               </div>
             </TiltCard>
+=======
+import { BUILDER_SLOTS } from "../data/builderSlots";
+import { getProductImage } from "../utils/productImage";
+import { useProducts } from "../hooks/useProducts";
+
+function HomePage() {
+  const { products, loading, error } = useProducts();
+  if (loading) return <p className="content-width py-12">Loading...</p>;
+  if (error) return <p className="content-width py-12">{error}</p>;
+  return (
+    <div className="pb-8">
+      <section className="content-width pt-8 sm:pt-12">
+        <div className="glass-panel relative overflow-hidden rounded-2xl p-5 sm:p-8 lg:p-10">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+            <div className="py-2 lg:py-8">
+              <h1 className="max-w-2xl text-4xl font-bold leading-[1.12] tracking-tight text-ink sm:text-5xl">
+                Build a PC that fits your needs.
+              </h1>
+              <p className="mt-4 max-w-xl text-base leading-7 text-muted">
+                Choose your components, check compatibility, and keep an eye on
+                the total as you go.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  to="/builder"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary-strong"
+                >
+                  Build your PC <Icon name="arrow" className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/parts"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+                >
+                  Explore parts
+                </Link>
+              </div>
+            </div>
+            <ProductImage
+              src="/images/hero.jpg"
+              alt="A desktop PC photographed for Apna PC"
+              loading="eager"
+              className="h-72 w-full rounded-xl border border-border object-cover sm:h-[26rem] lg:h-[30rem]"
+            />
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
           </div>
         </div>
       </section>
 
+<<<<<<< HEAD
       <section className="content-width mt-7">
         <div className="trust-strip grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-white sm:grid-cols-4">
           {[
@@ -123,11 +172,49 @@ function HomePage() {
                 <div className="px-3 py-3 sm:px-4"><p className="text-xs font-extrabold text-ink sm:text-sm">{category}</p><p className="mt-1 text-[10px] font-medium text-muted sm:text-xs">Browse parts <span className="text-primary">↗</span></p></div>
               </Link>
             </TiltCard>;
+=======
+      <section className="content-width mt-14 sm:mt-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Shop by component
+            </h2>
+          </div>
+          <Link
+            to="/parts"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+          >
+            All parts <Icon name="arrow" className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {BUILDER_SLOTS.map((category) => {
+            const product = products.find((item) => item.category === category);
+            return (
+              <Link
+                key={category}
+                to={`/parts?category=${encodeURIComponent(category)}`}
+                className="group glass-panel overflow-hidden rounded-xl transition-colors hover:border-primary/40"
+              >
+                <div className="h-28 overflow-hidden bg-bg sm:h-32">
+                  <ProductImage
+                    src={product ? getProductImage(product) : null}
+                    alt=""
+                    className="h-full w-full transition duration-300 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div className="px-3 py-3 text-sm font-semibold text-ink">
+                  {category}
+                </div>
+              </Link>
+            );
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
           })}
         </div>
       </section>
 
       <section className="content-width mt-14 sm:mt-20">
+<<<<<<< HEAD
         <div className="budget-panel grid items-center gap-6 rounded-3xl border border-border bg-white p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:p-10">
           <div><p className="section-eyebrow">A GOOD PLACE TO START</p><h2 className="mt-2 text-2xl font-black tracking-tight text-ink sm:text-3xl">Find parts for your budget.</h2><p className="mt-2 max-w-md text-sm leading-6 text-muted">Choose a price range to see matching components from the catalog.</p><Link to="/parts" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">See all parts <Icon name="arrow" className="h-4 w-4" /></Link></div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -152,10 +239,30 @@ function HomePage() {
         </div>}
         <div className="mt-5">
           {loading ? <p className="py-10 text-sm text-muted">Loading components…</p> : error ? <p className="py-10 text-sm text-danger">{error}</p> : budgetProducts.length ? <div className="product-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{budgetProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="rounded-2xl border border-border bg-white p-7 text-center"><p className="font-bold text-ink">No parts in this range yet</p><p className="mt-1 text-sm text-muted">Browse all available components to find the right fit.</p><Link to="/parts" className="mt-4 inline-flex text-sm font-bold text-primary">Explore the catalog <Icon name="arrow" className="ml-1 h-4 w-4" /></Link></div>}
+=======
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Popular parts
+            </h2>
+          </div>
+          <Link
+            to="/parts"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+          >
+            Browse the catalog <Icon name="arrow" className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {products.slice(0, 4).map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
         </div>
       </section>
 
       <section className="content-width mt-14 sm:mt-20">
+<<<<<<< HEAD
         <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="section-eyebrow">FROM IDEA TO READY</p><h2 className="mt-2 text-2xl font-black tracking-tight text-ink sm:text-3xl">Your build, step by step</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Everything you need to choose components with confidence.</p></div><Link to="/builder" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-white transition hover:bg-primary-strong">Open PC builder <Icon name="arrow" className="h-4 w-4" /></Link></div>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           <StepCard number="01" title="Choose your parts" text="Explore processors, graphics cards, memory, storage, and the rest of your component list." />
@@ -168,6 +275,33 @@ function HomePage() {
         <div className="support-banner flex flex-col gap-5 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-9">
           <div className="flex items-start gap-4"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lime-300 text-slate-950"><Icon name="message" className="h-6 w-6" /></span><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-lime-300">NEED A SECOND OPINION?</p><h2 className="mt-1 text-xl font-black text-white sm:text-2xl">We can help you plan the right setup.</h2><p className="mt-2 max-w-xl text-sm leading-6 text-white/65">Tell us what you want to do with your PC and we’ll help you figure out where to start.</p></div></div>
           <Link to="/contact" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 text-sm font-bold text-white transition hover:bg-white/15">Talk to our team <Icon name="arrow" className="h-4 w-4" /></Link>
+=======
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            How it works
+          </h2>
+          <p className="mt-2 max-w-2xl text-muted">
+            Choose your parts, check the list, then add the finished build to
+            your cart.
+          </p>
+        </div>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <StepCard
+            number="01"
+            title="Choose your parts"
+            text="Browse processors, graphics cards, memory, storage, and other components."
+          />
+          <StepCard
+            number="02"
+            title="Check compatibility"
+            text="Review your selections and see any compatibility issues in the builder."
+          />
+          <StepCard
+            number="03"
+            title="Review your build"
+            text="Check the parts and total, then add everything to your cart."
+          />
+>>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
         </div>
       </section>
     </div>
