@@ -1,0 +1,11 @@
+$kind: http-request
+name: 'PATCH /api/notifications/:id/read'
+description: 'Mark a single notification as read. Requires a valid Bearer token.'
+url: 'http://localhost:4000/api/notifications/6afec09cec5dbf4cf5ddbe08/read'
+method: PATCH
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{access_token}}'
+order: 1000

@@ -1,0 +1,15 @@
+import { Outlet } from "react-router-dom";
+import AdminSidebar from "./AdminSidebar";
+
+function AdminLayout() {
+  return (
+    <div className="min-h-screen bg-bg md:flex">
+      <AdminSidebar />
+      <main className="min-w-0 flex-1">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+export default AdminLayout;
