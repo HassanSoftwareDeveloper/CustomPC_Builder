@@ -4,10 +4,7 @@ import { ROLES } from "../../constants/roles";
 import { useAuth } from "../../hooks/useAuth";
 import { useCart } from "../../hooks/useCart";
 import Icon from "../ui/Icon";
-<<<<<<< HEAD
 import BrandLogo from "../ui/BrandLogo";
-=======
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 import NotificationBell from "../../features/notifications/NotificationBell";
 const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -35,23 +32,7 @@ function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-white">
       <div className="content-width flex h-[76px] items-center justify-between gap-4">
-<<<<<<< HEAD
         <BrandLogo size="regular" className="shrink-0" />
-=======
-        <Link
-          to="/"
-          className="group flex shrink-0 items-center gap-2.5"
-          aria-label="Apna PC home"
-        >
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/20 transition group-hover:-rotate-3 group-hover:scale-105">
-            <Icon name="cpu" className="h-5 w-5" />
-          </span>
-          <span className="text-lg font-black tracking-tight text-ink">
-            apna<span className="text-primary">pc</span>
-            <span className="text-accent">.</span>
-          </span>
-        </Link>
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
         <nav
           aria-label="Main navigation"

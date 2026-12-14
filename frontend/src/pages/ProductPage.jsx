@@ -3,16 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import Button from "../components/ui/Button";
 import Icon from "../components/ui/Icon";
 import ProductImage from "../components/ui/ProductImage";
-<<<<<<< HEAD
 import TiltCard from "../components/ui/TiltCard";
 import { getProductById } from "../services/productService";
 import { useCart } from "../hooks/useCart";
 import { getCategoryImage, getProductImage } from "../utils/productImage";
-=======
-import { getProductById } from "../services/productService";
-import { useCart } from "../hooks/useCart";
-import { getProductImage } from "../utils/productImage";
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
 function ProductPage() {
   const { id } = useParams();
@@ -86,7 +80,6 @@ function ProductPage() {
       </Link>
 
       <div className="mt-5 grid items-start gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-<<<<<<< HEAD
         <TiltCard>
           <div className="tilt-card__content overflow-hidden rounded-3xl border border-border bg-white p-2 shadow-sm shadow-ink/[0.03]">
             <ProductImage
@@ -97,15 +90,6 @@ function ProductPage() {
             />
           </div>
         </TiltCard>
-=======
-        <div className="overflow-hidden rounded-3xl border border-border bg-white p-2 shadow-sm shadow-ink/[0.03]">
-          <ProductImage
-            src={getProductImage(product)}
-            alt={product.name}
-            className="aspect-[4/3] w-full rounded-[1.25rem] sm:aspect-square"
-          />
-        </div>
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
         <section className="rounded-3xl border border-border bg-white p-5 shadow-sm shadow-ink/[0.03] sm:p-8">
           <span className="inline-flex rounded-full bg-primary/10 px-3 py-1.5 text-xs font-bold capitalize text-primary">
@@ -180,8 +164,3 @@ function ProductPage() {
 }
 
 export default ProductPage;
-<<<<<<< HEAD
-  
-=======
-  
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15

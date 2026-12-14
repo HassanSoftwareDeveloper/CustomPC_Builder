@@ -14,11 +14,7 @@ function SignupPage() {
   return (
     <AuthLayout
       title="Create your account"
-<<<<<<< HEAD
       subtitle="Create an account to manage your profile and orders."
-=======
-      subtitle="Join Apna PC in a minute."
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
       footer={
         <span>
           Already have an account?{" "}

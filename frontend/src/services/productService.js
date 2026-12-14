@@ -1,9 +1,5 @@
-<<<<<<< HEAD
 import { API_URL, request } from "./api";
 import { STORAGE_KEYS } from "../constants/storageKeys";
-=======
-import { request } from "./api";
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
 
 const LABEL_BY_KEY = {
@@ -21,7 +17,6 @@ const KEY_BY_LABEL = Object.fromEntries(
   Object.entries(LABEL_BY_KEY).map(([key, label]) => [label, key])
 );
 
-<<<<<<< HEAD
 const CATEGORY_ALIASES = {
   cpu: "Processor",
   processor: "Processor",
@@ -55,15 +50,6 @@ function fromApi(p) {
     name: p.name,
     category,
     categoryKey: getProductCategoryKey(category),
-=======
-
-function fromApi(p) {
-  return {
-    id: p._id,
-    name: p.name,
-    category: LABEL_BY_KEY[p.category] || p.category,
-    categoryKey: p.category,
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     spec: p.spec || "",
     price: p.price,
     socket: p.specs?.socket,
@@ -80,11 +66,7 @@ function toApi(data) {
     price: Number(data.price),
     spec: data.spec,
     image: data.image,
-<<<<<<< HEAD
     category: getProductCategoryKey(data.category),
-=======
-    category: KEY_BY_LABEL[data.category] || data.category,
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     ...(data.stock !== undefined && data.stock !== "" ? { stock: Number(data.stock) } : {}),
     specs: { ...(data.specs || {}), ...(data.socket ? { socket: data.socket } : {}) },
   };
@@ -120,7 +102,6 @@ export async function updateProduct(updated) {
 
 export async function deleteProduct(id) {
   await request(`/products/${id}`, { method: "DELETE" });
-<<<<<<< HEAD
 }
 
 export async function uploadProductImage(file) {
@@ -137,6 +118,3 @@ export async function uploadProductImage(file) {
   if (!response.ok) throw new Error(data?.message || "Image upload failed.");
   return data.url;
 }
-=======
-}
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15

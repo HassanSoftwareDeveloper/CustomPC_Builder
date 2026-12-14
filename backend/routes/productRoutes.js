@@ -2,16 +2,12 @@ import express from "express";
 import mongoose from "mongoose";
 import Product from "../models/Product.js";
 import { protect, adminOnly } from "../middleware/auth.js";
-<<<<<<< HEAD
 import multer from "multer";
 import { v2 as cloudinary } from "cloudinary";
-=======
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const router = express.Router();
-<<<<<<< HEAD
 const imageUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024, files: 1 },
@@ -57,11 +53,6 @@ router.post(
   }),
 );
 
-=======
-
-const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
-
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
 router.get(
   "/",

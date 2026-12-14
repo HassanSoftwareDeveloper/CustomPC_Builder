@@ -6,10 +6,7 @@ import {
   addProduct,
   deleteProduct,
   getProducts,
-<<<<<<< HEAD
   uploadProductImage,
-=======
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
   updateProduct,
 } from "../services/productService";
 
@@ -148,10 +145,7 @@ function AdminProductsPage() {
             key={editingProduct ? editingProduct.id : "new"}
             product={editingProduct}
             onSave={handleSave}
-<<<<<<< HEAD
             onUploadImage={uploadProductImage}
-=======
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
             onCancel={closeForm}
             saving={saving}
             error={formError}

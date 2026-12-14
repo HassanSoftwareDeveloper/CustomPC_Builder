@@ -17,11 +17,8 @@ const STATUSES = [
   "Delivered",
   "Cancelled",
 ];
-<<<<<<< HEAD
 const DELIVERY_CITIES = ["Islamabad", "Rawalpindi", "Lahore", "Karachi", "Peshawar", "Other"];
 const PERSON_NAME_PATTERN = /^[\p{L}\p{M}]+(?:[ .'-][\p{L}\p{M}]+)*$/u;
-=======
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
 
 function formatOrder(doc) {
@@ -59,23 +56,15 @@ router.post(
     const { customer, items } = req.body || {};
 
     if (
-<<<<<<< HEAD
       typeof customer?.fullName !== "string" ||
       typeof customer?.phone !== "string" ||
       typeof customer?.city !== "string" ||
       typeof customer?.address !== "string"
-=======
-      !customer?.fullName ||
-      !customer?.phone ||
-      !customer?.city ||
-      !customer?.address
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     ) {
       return res
         .status(400)
         .json({ message: "Please fill in all delivery details." });
     }
-<<<<<<< HEAD
     const fullName = customer.fullName.trim();
     const phone = customer.phone.replace(/[\s-]/g, "");
     const city = customer.city.trim();
@@ -95,8 +84,6 @@ router.post(
     if (!["cod", "bank"].includes(customer.paymentMethod)) {
       return res.status(400).json({ message: "Choose a valid payment method." });
     }
-=======
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
     if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ message: "Your cart is empty." });
     }
@@ -160,19 +147,11 @@ router.post(
       order = await Order.create({
         user: req.user._id,
         customer: {
-<<<<<<< HEAD
           fullName,
           phone,
           city,
           address,
           paymentMethod: customer.paymentMethod,
-=======
-          fullName: customer.fullName,
-          phone: customer.phone,
-          city: customer.city,
-          address: customer.address,
-          paymentMethod: customer.paymentMethod === "bank" ? "bank" : "cod",
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
         },
         items: lines,
         total,

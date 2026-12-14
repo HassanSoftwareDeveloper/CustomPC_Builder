@@ -26,7 +26,6 @@ const products = [
 const run = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
-<<<<<<< HEAD
     const result = await Product.bulkWrite(
       products.map((product) => ({
         updateOne: {
@@ -40,11 +39,6 @@ const run = async () => {
     console.log(
       `Added ${result.upsertedCount} demo products; existing products were preserved.`,
     );
-=======
-    await Product.deleteMany({});
-    const created = await Product.insertMany(products);
-    console.log(`Seeded ${created.length} products`);
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
   } catch (err) {
     console.error("Seed failed:", err.message);
   } finally {
@@ -52,8 +46,4 @@ const run = async () => {
   }
 };
 
-<<<<<<< HEAD
 run();
-=======
-run();
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15

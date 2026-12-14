@@ -7,10 +7,7 @@ import { checkBuild } from "../services/buildService";
 import { useCart } from "../hooks/useCart";
 import { useProducts } from "../hooks/useProducts";
 import Icon from "../components/ui/Icon";
-<<<<<<< HEAD
 import { normalizeProductCategory } from "../services/productService";
-=======
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
 function BuilderPage() {
   const [searchParams] = useSearchParams();
@@ -52,13 +49,8 @@ function BuilderPage() {
     };
   }, [selected, products]);
 
-<<<<<<< HEAD
   if (loading) return <div className="content-width builder-loading py-10"><div className="builder-loading__hero rounded-3xl p-8"><span className="block h-3 w-28 rounded bg-white/15" /><span className="mt-5 block h-8 max-w-md rounded bg-white/15" /><span className="mt-3 block h-4 max-w-xl rounded bg-white/10" /></div><div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{BUILDER_SLOTS.map((slot) => <div key={slot} className="builder-skeleton h-36 rounded-2xl border border-border bg-white" />)}</div></div>;
   if (error) return <div className="content-width py-12"><div className="builder-error rounded-2xl border border-danger/20 bg-white p-8 text-center"><Icon name="cpu" className="mx-auto h-8 w-8 text-danger" /><h1 className="mt-3 text-xl font-black text-ink">Builder unavailable</h1><p className="mt-2 text-sm text-muted">{error}</p></div></div>;
-=======
-  if (loading) return <p className="content-width py-12">Loading parts...</p>;
-  if (error) return <p className="content-width py-12">{error}</p>;
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
 
   let total = 0;
   for (const part of chosenParts) {
@@ -75,7 +67,6 @@ function BuilderPage() {
   };
 
   return (
-<<<<<<< HEAD
     <div className="builder-page content-width py-6 sm:py-10">
       <section className="builder-hero relative mb-6 overflow-hidden rounded-[1.75rem]">
         <div className="relative z-10 grid items-end gap-7 px-6 py-8 sm:px-9 sm:py-10 lg:grid-cols-[1fr_auto] lg:px-12 lg:py-12">
@@ -103,64 +94,14 @@ function BuilderPage() {
               index={index}
               slot={slot}
               options={products.filter((product) => normalizeProductCategory(product.category) === slot)}
-=======
-    <div className="content-width py-9 sm:py-12">
-      <div className="mb-7">
-        <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-primary">
-          <Icon name="cpu" className="h-4 w-4" />
-          Build studio
-        </div>
-        <h1 className="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">
-          Create your PC build
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-          Choose a component for each slot. Your parts and estimated total
-          update as you go.
-        </p>
-      </div>
-
-      <div className="glass-panel mb-5 rounded-2xl p-4">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-sm font-extrabold text-ink">Build progress</p>
-            <p className="mt-1 text-xs text-muted">
-              {chosenCount} of {BUILDER_SLOTS.length} components selected
-            </p>
-          </div>
-          <span className="text-lg font-black text-primary">
-            {Math.round((chosenCount / BUILDER_SLOTS.length) * 100)}%
-          </span>
-        </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-primary/10">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
-            style={{ width: `${(chosenCount / BUILDER_SLOTS.length) * 100}%` }}
-          />
-        </div>
-      </div>
-
-      <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start">
-        <div className="grid flex-1 gap-3 md:grid-cols-2">
-          {BUILDER_SLOTS.map((slot) => (
-            <PartSlot
-              key={slot}
-              slot={slot}
-              options={products.filter((product) => product.category === slot)}
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
               selectedId={selected[slot]}
               onChange={handleChange}
             />
           ))}
-<<<<<<< HEAD
           </div>
         </section>
 
         <div className="builder-summary-wrap lg:w-[21rem] lg:shrink-0">
-=======
-        </div>
-
-        <div className="lg:w-80">
->>>>>>> 43bdd1232aafbe29e0509410195fa38d38530d15
           <SummaryPanel
             parts={chosenParts}
             total={total}

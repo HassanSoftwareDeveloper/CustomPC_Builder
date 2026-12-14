@@ -24,7 +24,9 @@ socket.on("connect_error", async (error) => {
   try {
     await refreshAccessToken();
     socket.connect();
-  } catch {}
+  } catch (error) {
+    console.error("Failed to refresh the session for the socket connection:", error);
+  }
 });
 
 export function connectSocket() {
